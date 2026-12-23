@@ -1,4 +1,23 @@
-{"phone":"91XXXXXXXXXX","products":[
-{"name":"Product one","detail":"Size and ingredients","price":199,"image":""},
-{"name":"Product two","detail":"Size and ingredients","price":249,"image":""},
-{"name":"Product three","detail":"Size and ingredients","price":299,"image":""}]}
+{
+ "phone": "919057613239",
+ "products": [
+  {
+   "name": "Nikhar Herbal Face Pack",
+   "detail": "For face pigmentation ",
+   "price": 199,
+   "image": "images/1798046715220.jpg"
+  },
+  {
+   "name": "VIBHA Herbal Facepack",
+   "detail": "For Acne Treatment ",
+   "price": 249,
+   "image": "images/1798046718225.jpg"
+  },
+  {
+   "name": "Somya Face Pack",
+   "detail": "Cooling Face wash",
+   "price": 299,
+   "image": "images/1798046721126.jpg"
+  }
+ ]
+}
