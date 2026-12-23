@@ -1,0 +1,98 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Pratiksha Herbals</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Mukta:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f7f0;--card:#fff;--ink:#17301f;--leaf:#2f6b3a;--haldi:#e8a817;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#101a13;--card:#1a281e;--ink:#e8f1e6;--leaf:#8fcf8f;color-scheme:dark}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Mukta,sans-serif;overflow-x:hidden}
+h1,h2{font-family:Fraunces,serif;line-height:1.1}
+.hero{min-height:85vh;display:grid;place-content:center;text-align:center;padding:24px;position:relative}
+h1{font-size:clamp(2.8rem,11vw,6rem);color:var(--leaf);margin:0;animation:rise 1s both}
+.hero p{animation:rise 1s .2s both}
+.hero>a,.buy{justify-self:center;display:inline-block;background:var(--haldi);color:#17301f;font-weight:700;padding:11px 22px;border-radius:30px;text-decoration:none;transition:transform .2s}
+.hero>a:hover,.buy:hover{transform:scale(1.06)}
+.leaf{position:absolute;width:42px;height:42px;background:var(--leaf);border-radius:0 100%;opacity:.3;pointer-events:none;animation:float 7s ease-in-out infinite alternate}
+@keyframes float{to{transform:translate(24px,50px) rotate(80deg)}}
+@keyframes rise{from{opacity:0;transform:translateY(30px)}}
+main{max-width:960px;margin:auto;padding:20px}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+article{background:var(--card);border-radius:4px 28px;padding:20px;opacity:0;transform:translateY(40px);transition:.6s}
+article.show{opacity:1;transform:none}article.show:hover{transform:translateY(-8px)}
+article img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:4px 20px}
+#offer{background:var(--haldi);color:#17301f;text-align:center;font-weight:700;padding:8px}#offer:empty{display:none}
+#cats button{font:inherit;margin:0 8px 14px 0;padding:6px 16px;border-radius:30px;border:2px solid var(--leaf);background:none;color:var(--ink)}
+#cats button.on{background:var(--leaf);color:var(--bg)}
+button.buy{border:0;font:inherit;font-weight:700;cursor:pointer}
+s{opacity:.6;font-size:1rem}
+#cart{position:sticky;bottom:0;background:var(--card);border-top:4px solid var(--haldi);padding:12px 20px;max-height:50vh;overflow:auto}
+#cart button{width:36px;margin:2px 6px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+html,body{overflow-x:clip}
+nav{position:sticky;top:0;z-index:5;background:var(--card);box-shadow:0 1px 8px #0002;padding:10px 16px}
+nav div{display:flex;justify-content:space-between;align-items:center;max-width:960px;margin:auto}
+nav a{color:var(--leaf);font-weight:700;text-decoration:none}
+nav .logo{font:600 1.3rem Fraunces,serif}
+.hero{min-height:0;margin:14px auto;max-width:960px;padding:56px 24px;border-radius:18px;background:linear-gradient(135deg,#1f5130,#4c8f4a);color:#fff;overflow:hidden}
+.hero h1{color:#fff;font-size:clamp(2rem,8vw,4rem)}.hero .leaf{background:#cfe8b8}
+h2{text-align:center}
+#cats{display:flex;overflow-x:auto;gap:8px}#cats button{white-space:nowrap;margin:0}
+.grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:14px}
+article{display:flex;flex-direction:column;border-radius:14px;padding:12px;box-shadow:0 2px 10px #0001;text-align:center}
+article img{border-radius:10px}article h3{font-size:1.05rem;margin:6px 0}article p{margin:0;font-size:.9rem;opacity:.75}
+article button.buy{margin-top:auto;width:100%;border-radius:8px}
+.perks{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;margin:32px 0;font-weight:700}
+.perks div{background:var(--card);border-radius:12px;padding:14px 6px}
+footer{text-align:center;background:#17301f;color:#e8f1e6;padding:28px 16px}
+#cart{z-index:6}
+</style></head><body>
+<div id="offer"></div>
+<nav><div><a class="logo" href="#">🌿 Pratiksha Herbals</a><a href="#shop">Shop</a></div></nav>
+<section class="hero">
+<i class="leaf" style="top:12%;left:10%"></i><i class="leaf" style="top:22%;right:12%;animation-delay:-3s"></i><i class="leaf" style="bottom:15%;left:20%;animation-delay:-5s"></i>
+<h1>Pratiksha Herbals</h1><p>Herbal care for your home, ordered on WhatsApp.</p><a href="#shop">See products</a>
+</section>
+<main id="shop"><h2>Our products</h2><div id="cats"></div><div class="grid" id="list">Loading products…</div><div class="perks"><div>🛒<br>Easy cart</div><div>💬<br>WhatsApp order</div><div>🌿<br>Herbal range</div></div>
+</main>
+<footer><b>Pratiksha Herbals</b><br>pratikshaherbals.in</footer>
+<aside id="cart" hidden></aside>
+<script>
+const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e};
+const io=new IntersectionObserver(a=>a.forEach(x=>x.isIntersecting&&x.target.classList.add("show")));
+let store,qty={};
+try{qty=JSON.parse(localStorage.getItem("cart"))||{}}catch(e){}
+const button=(text,fn,cls)=>{const x=el("button",text,cls);x.onclick=fn;return x};
+function change(name,n){
+  qty[name]=(qty[name]||0)+n;if(qty[name]<1)delete qty[name];
+  try{localStorage.setItem("cart",JSON.stringify(qty))}catch(e){}
+  drawCart();
+}
+function drawCart(){
+  const items=store.products.filter(p=>qty[p.name]);
+  cart.hidden=!items.length;cart.textContent="";
+  let total=0;const lines=[];
+  items.forEach(p=>{
+    const n=qty[p.name],row=el("div",p.name+" × "+n+" = ₹"+n*p.price);
+    total+=n*p.price;lines.push(p.name+" x "+n+" = Rs "+n*p.price);
+    row.append(button("−",()=>change(p.name,-1)),button("+",()=>change(p.name,1)));cart.append(row);
+  });
+  const a=el("a","Order ₹"+total+" on WhatsApp","buy");
+  a.href="https://wa.me/"+store.phone+"?text="+encodeURIComponent("My order:\n"+lines.join("\n")+"\nTotal: Rs "+total+"\nName:\nAddress:");
+  cart.append(a);
+}
+function drawList(cat){
+  list.textContent="";cats.textContent="";
+  const names=[...new Set(store.products.map(p=>p.category).filter(Boolean))];
+  if(names.length)["All",...names].forEach(c=>cats.append(button(c,()=>drawList(c),c==cat?"on":"")));
+  store.products.filter(p=>cat=="All"||p.category==cat).forEach(p=>{
+    const card=el("article"),price=el("h3","₹"+p.price+" ");
+    if(p.image){const i=el("img");i.src=p.image;i.alt=p.name;card.append(i)}
+    if(p.mrp>p.price)price.append(el("s","₹"+p.mrp)," "+Math.round(100-p.price*100/p.mrp)+"% off");
+    card.append(el("h3",p.name),el("p",p.detail),price,button("Add to cart",()=>change(p.name,1),"buy"));
+    list.append(card);io.observe(card);
+  });
+}
+fetch("products.json",{cache:"no-store"}).then(r=>r.json()).then(d=>{
+  store=d;offer.textContent=d.offer||"";drawList("All");drawCart();
+}).catch(()=>list.textContent="Products could not load. Please refresh.");
+</script></body></html>
