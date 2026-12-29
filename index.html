@@ -81,7 +81,22 @@ section.info,.perks{animation:rise linear both;animation-timeline:view();animati
 .band{margin:40px 0;padding:32px 20px;border-radius:24px;text-align:center;color:#fff;background:radial-gradient(circle at 85% 15%,#e8a81799,transparent 45%),linear-gradient(135deg,var(--h1,#1f5130),var(--h2,#4c8f4a))}
 .wave{display:block;width:100%;height:44px;fill:#17301f;margin-top:30px}footer a{color:#f6c445}
 #policy{white-space:pre-line}
-</style></head><body>
+/* elegant salon-style look */
+body{font-family:Lato,sans-serif}
+h1,h2,nav .logo{font-family:"Cormorant Garamond",serif;letter-spacing:.01em}
+h2{font-size:clamp(2rem,6vw,3rem);margin:56px 0 24px}
+h2::after{content:"";display:block;width:60px;height:2px;margin:12px auto 0;background:var(--haldi)}
+:root{--haldi:#d6ae8b}
+nav span a{font-size:.8rem;text-transform:uppercase;letter-spacing:.14em}
+.hero{width:100%;max-width:none;margin:0;border-radius:0;min-height:70vh;box-shadow:none;background:linear-gradient(#0006,#0006),var(--banner,linear-gradient(135deg,var(--h1,#2c4a38),var(--h2,#8a7560))) center/cover;transition:background-image 1s}
+.hero h1{font-style:italic;font-weight:500}
+.buy,.hero>a{border-radius:0;background:var(--haldi);box-shadow:none;text-transform:uppercase;letter-spacing:.1em;font-size:.82rem}
+#cats button{border-radius:0;border-width:1px}
+article,.perks div,details,.band{border-radius:0}
+.perks div{background:none;border:0;border-top:2px solid var(--haldi)}
+#rlist article p{font:italic 1.3rem "Cormorant Garamond",serif;opacity:1}
+</style><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+</head><body>
 <div id="offer"></div>
 <nav><div><a class="logo" href="#">🌿 Pratiksha Herbals</a><span><a href="#shop">Shop</a><a href="#skin">Skin</a><a href="#about">About</a><a href="#faq">FAQ</a><button id="mode" aria-label="Light or dark">🌓</button></span></div></nav>
 <section class="hero">
@@ -173,6 +188,9 @@ fetch("products.json",{cache:"no-store"}).then(r=>r.json()).then(d=>{
   store=d;document.documentElement.dataset.theme=d.theme||"";offer.textContent=d.offer||"";drawList("All");drawCart();
   searchbox.oninput=sort.onchange=()=>drawList(current);
   wa.href="https://wa.me/"+d.phone;wa.hidden=false;
+  const banners=d.banners||[];let slide=0;
+  const show=()=>document.querySelector(".hero").style.setProperty("--banner",'url("'+banners[slide++%banners.length]+'")');
+  if(banners.length){show();if(banners.length>1)setInterval(show,5500)}
   const tile=(box,label,fn)=>{const b=button("",fn);b.append(el("i",label[0]),label);box.append(b)};
   const go=()=>searchbox.scrollIntoView({block:"center"});
   new Set(d.products.map(p=>p.category).filter(c=>c&&!isCombo({category:c}))).forEach(c=>tile(tiles,c,()=>{searchbox.value="";drawList(c);go()}));
