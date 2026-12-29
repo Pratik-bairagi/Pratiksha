@@ -58,6 +58,29 @@ nav a{margin-left:12px}nav .logo{margin:0;font-size:1.1rem}
 :root[data-mode=dark]{--bg:#101a13;--card:#1a281e;--ink:#e8f1e6;--leaf:#8fcf8f;color-scheme:dark}
 #mode{border:0;background:none;font-size:1.2rem;margin-left:10px;cursor:pointer}
 #code{font:inherit;padding:6px;width:150px;margin:6px 0}
+#quiz{display:flex;flex-wrap:wrap;gap:10px}
+nav div{flex-wrap:wrap;gap:6px}nav .logo{white-space:nowrap}nav span{display:flex;align-items:center;gap:14px}nav span a{margin:0}#mode{margin:0;padding:0}
+section.info{scroll-margin-top:110px}
+/* modern polish */
+h1,h2{text-wrap:balance}p{text-wrap:pretty}
+nav{background:color-mix(in srgb,var(--card) 75%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.hero{width:min(960px,100% - 24px);margin-inline:auto;box-shadow:0 20px 50px -20px color-mix(in srgb,var(--leaf) 70%,transparent)}
+article,.perks div,details{border:1px solid color-mix(in srgb,var(--leaf) 18%,transparent)}
+article{transition:transform .35s,box-shadow .35s,opacity .6s}
+article:hover{box-shadow:0 18px 34px -16px color-mix(in srgb,var(--leaf) 60%,transparent)}
+article img{transition:scale .4s}article:hover img{scale:1.05}
+.buy{background:linear-gradient(135deg,#f6c445,var(--haldi));box-shadow:0 6px 16px -8px var(--haldi)}
+:is(button,a,input,select,summary):focus-visible{outline:3px solid var(--leaf);outline-offset:2px}
+dialog[open]{animation:rise .35s}dialog::backdrop{backdrop-filter:blur(4px)}
+@supports (animation-timeline:view()){@media(prefers-reduced-motion:no-preference){
+section.info,.perks{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 35%}}}
+.tiles{display:flex;flex-wrap:wrap;justify-content:center;gap:16px}
+.tiles button{width:96px;border:0;background:none;color:var(--ink);font:700 .95rem Mukta,sans-serif;cursor:pointer}
+.tiles i{display:grid;place-items:center;width:84px;height:84px;margin:0 auto 6px;border-radius:50%;font:normal 2rem Fraunces,serif;color:#fff;background:conic-gradient(from 200deg,var(--leaf),var(--haldi),var(--leaf));transition:rotate .4s}
+.tiles button:hover i{rotate:12deg}
+.band{margin:40px 0;padding:32px 20px;border-radius:24px;text-align:center;color:#fff;background:radial-gradient(circle at 85% 15%,#e8a81799,transparent 45%),linear-gradient(135deg,var(--h1,#1f5130),var(--h2,#4c8f4a))}
+.wave{display:block;width:100%;height:44px;fill:#17301f;margin-top:30px}footer a{color:#f6c445}
+#policy{white-space:pre-line}
 </style></head><body>
 <div id="offer"></div>
 <nav><div><a class="logo" href="#">🌿 Pratiksha Herbals</a><span><a href="#shop">Shop</a><a href="#skin">Skin</a><a href="#about">About</a><a href="#faq">FAQ</a><button id="mode" aria-label="Light or dark">🌓</button></span></div></nav>
@@ -66,8 +89,11 @@ nav a{margin-left:12px}nav .logo{margin:0;font-size:1.1rem}
 <h1>Pratiksha Herbals</h1><p>Herbal care for your home, ordered on WhatsApp.</p><a href="#shop">See products</a>
 </section>
 <main id="shop"><h2>Our products</h2><section id="combos" hidden><h2>Combo offers</h2><div class="grid"></div></section>
-<div class="tools"><input id="find" type="search" placeholder="Search products"><select id="sort"><option value="">Featured</option><option value="1">Price: low to high</option><option value="-1">Price: high to low</option></select></div><div id="cats"></div><div class="grid" id="list">Loading products…</div><div class="perks"><div>🛒<br>Easy cart</div><div>💬<br>WhatsApp order</div><div>🌿<br>Herbal range</div></div>
+<section class="info" id="tilebox" hidden><h2>Shop by category</h2><div class="tiles" id="tiles"></div></section>
+<div class="tools"><input id="searchbox" type="search" placeholder="Search products"><select id="sort"><option value="">Featured</option><option value="1">Price: low to high</option><option value="-1">Price: high to low</option></select></div><div id="cats"></div><div class="grid" id="list">Loading products…</div><div class="perks"><div>🛒<br>Easy cart</div><div>💬<br>WhatsApp order</div><div>🌿<br>Herbal range</div></div>
 <section class="info"><h2>How to order</h2><div class="perks"><div>1<br>Add to cart</div><div>2<br>Send on WhatsApp</div><div>3<br>We confirm</div></div></section>
+<section class="info" id="ingbox" hidden><h2>Explore by ingredient</h2><div class="tiles" id="ings"></div></section>
+<div class="band"><h2>Planning a gift or bulk order?</h2><p>Message us with what you need.</p><a class="buy" id="bulk">Ask on WhatsApp</a></div>
 <section class="info" id="skin"><h2>Check your skin type</h2>
 <p>A few hours after washing, how does your face feel?</p>
 <div id="quiz"><button class="buy" data-t="oily">Shiny all over</button> <button class="buy" data-t="dry">Tight or flaky</button> <button class="buy" data-t="combination">Oily only on forehead and nose</button> <button class="buy" data-t="normal">Comfortable</button></div>
@@ -79,10 +105,12 @@ nav a{margin-left:12px}nav .logo{margin:0;font-size:1.1rem}
 <details><summary>How do I order?</summary><p>Add products to the cart, then tap the WhatsApp order button.</p></details>
 <details><summary>How do I pay?</summary><p>We share payment details when we confirm your order.</p></details>
 <details><summary>Delivery charges and time?</summary><p>We tell you both on WhatsApp before you pay.</p></details></section>
+<section class="info" id="polbox" hidden><h2>Delivery, returns and contact</h2><p id="policy"></p></section>
 </main>
 <dialog id="view"></dialog>
 <a id="wa" hidden>💬 Chat</a>
-<footer><b>Pratiksha Herbals</b><br>pratikshaherbals.in</footer>
+<svg class="wave" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 5Q25 0 50 5T100 5V10H0Z"/></svg>
+<footer><b>Pratiksha Herbals</b><br>pratikshaherbals.in<br><a href="#">Back to top ↑</a></footer>
 <aside id="cart" hidden></aside>
 <script>
 const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e};
@@ -128,7 +156,7 @@ function drawList(cat){
   const names=[...new Set(store.products.map(p=>p.category).filter(Boolean))];
   if(names.length)["All",...names].forEach(c=>cats.append(button(c,()=>drawList(c),c==cat?"on":"")));
   current=cat;
-  const q=find.value.toLowerCase(),shown=store.products.filter(p=>(cat=="All"||p.category==cat)&&(p.name+" "+p.detail).toLowerCase().includes(q));
+  const q=searchbox.value.toLowerCase(),shown=store.products.filter(p=>(cat=="All"||p.category==cat)&&(p.name+" "+p.detail).toLowerCase().includes(q));
   if(sort.value)shown.sort((a,b)=>sort.value*(a.price-b.price));
   if(!shown.length)list.textContent="No products found.";
   combos.lastElementChild.textContent="";combos.hidden=!(cat=="All"&&shown.some(isCombo));
@@ -143,8 +171,17 @@ function drawList(cat){
 }
 fetch("products.json",{cache:"no-store"}).then(r=>r.json()).then(d=>{
   store=d;document.documentElement.dataset.theme=d.theme||"";offer.textContent=d.offer||"";drawList("All");drawCart();
-  find.oninput=sort.onchange=()=>drawList(current);
+  searchbox.oninput=sort.onchange=()=>drawList(current);
   wa.href="https://wa.me/"+d.phone;wa.hidden=false;
+  const tile=(box,label,fn)=>{const b=button("",fn);b.append(el("i",label[0]),label);box.append(b)};
+  const go=()=>searchbox.scrollIntoView({block:"center"});
+  new Set(d.products.map(p=>p.category).filter(c=>c&&!isCombo({category:c}))).forEach(c=>tile(tiles,c,()=>{searchbox.value="";drawList(c);go()}));
+  tilebox.hidden=!tiles.children.length;
+  ["Neem","Aloe","Turmeric","Rose","Sandalwood","Tulsi","Amla","Multani"].filter(n=>d.products.some(p=>(p.name+" "+p.detail).toLowerCase().includes(n.toLowerCase())))
+    .forEach(n=>tile(ings,n,()=>{searchbox.value=n;drawList("All");go()}));
+  ingbox.hidden=!ings.children.length;
+  policy.textContent=d.policy||"";polbox.hidden=!d.policy;
+  bulk.href="https://wa.me/"+d.phone+"?text="+encodeURIComponent("I want to ask about a bulk or gift order");
   quiz.querySelectorAll("button").forEach(b=>b.onclick=()=>{
     const t=b.dataset.t,found=d.products.filter(p=>(p.skin||"").toLowerCase().split(/[, ]+/).some(x=>x==t||x=="all"));
     result.textContent="Your skin seems "+t+(found.length?". You could try:":". Message us to ask which product suits you.");
