@@ -12,6 +12,7 @@
 <label>Coupon discount %<input id="cpct" type="number" min="0" max="99"></label>
 <label>Theme<select id="theme" style="width:100%;padding:10px"><option value="">Green</option><option value="earth">Earthy brown</option><option value="rose">Rose</option></select></label>
 <label>Reviews, one per line: Name | 5 | Comment<textarea id="revs" rows="5" style="width:100%"></textarea></label>
+<label>Delivery, returns and contact details<textarea id="policy" rows="5" style="width:100%"></textarea></label>
 <div id="rows"></div>
 <button id="add">Add product</button><button id="save">Save changes</button>
 </div>
@@ -50,11 +51,11 @@ function draw(){
 load.onclick=run(async()=>{
   const r=await api("products.json");sha=r.sha;
   data=JSON.parse(decodeURIComponent(escape(atob(r.content.replace(/\n/g,"")))));
-  phone.value=data.phone;offer.value=data.offer||"";theme.value=data.theme||"";revs.value=(data.reviews||[]).join("\n");ccode.value=data.coupon?.code||"";cpct.value=data.coupon?.percent||"";panel.hidden=false;draw();msg.textContent="Loaded.";
+  phone.value=data.phone;offer.value=data.offer||"";theme.value=data.theme||"";policy.value=data.policy||"";revs.value=(data.reviews||[]).join("\n");ccode.value=data.coupon?.code||"";cpct.value=data.coupon?.percent||"";panel.hidden=false;draw();msg.textContent="Loaded.";
 });
 add.onclick=()=>{data.products.push({name:"",detail:"",price:0,image:""});draw()};
 save.onclick=run(async()=>{
-  data.phone=phone.value.trim();data.offer=offer.value.trim();data.theme=theme.value;data.reviews=revs.value.split("\n").filter(x=>x.trim());data.coupon={code:ccode.value.trim(),percent:Number(cpct.value)};
+  data.phone=phone.value.trim();data.offer=offer.value.trim();data.theme=theme.value;data.policy=policy.value.trim();data.reviews=revs.value.split("\n").filter(x=>x.trim());data.coupon={code:ccode.value.trim(),percent:Number(cpct.value)};
   const r=await api("products.json",{method:"PUT",body:JSON.stringify({message:"Update products",sha,content:enc(JSON.stringify(data,null,1))})});
   sha=r.content.sha;msg.textContent="Saved. The website updates in a minute or two.";
 });
