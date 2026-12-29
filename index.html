@@ -45,21 +45,50 @@ article button.buy{margin-top:auto;width:100%;border-radius:8px}
 .perks div{background:var(--card);border-radius:12px;padding:14px 6px}
 footer{text-align:center;background:#17301f;color:#e8f1e6;padding:28px 16px}
 #cart{z-index:6}
+.tools{display:flex;gap:8px;margin-bottom:12px}.tools input,.tools select{font:inherit;padding:10px;border-radius:10px;border:1px solid var(--leaf);background:var(--card);color:var(--ink);min-width:0}.tools input{flex:1}
+article img,article>h3:first-of-type{cursor:pointer}
+dialog{border:0;border-radius:16px;background:var(--card);color:var(--ink);width:min(92vw,420px);text-align:center}dialog img{max-width:100%;border-radius:10px}dialog::backdrop{background:#000a}
+section.info{margin:40px 0}details{background:var(--card);border-radius:10px;padding:12px 16px;margin:8px 0}summary{font-weight:700;cursor:pointer}
+nav a{margin-left:12px}nav .logo{margin:0;font-size:1.1rem}
+#wa{position:fixed;right:14px;bottom:14px;z-index:4;background:#1f8f4e;color:#fff;padding:12px 18px;border-radius:30px;font-weight:700;text-decoration:none}
+.hero{background:linear-gradient(135deg,var(--h1,#1f5130),var(--h2,#4c8f4a))}
+:root[data-theme=earth]{--h1:#6b3f1d;--h2:#a8702f}
+:root[data-theme=rose]{--h1:#7a2348;--h2:#b8527a}
+:root[data-mode=light]{--bg:#f3f7f0;--card:#fff;--ink:#17301f;--leaf:#2f6b3a;color-scheme:light}
+:root[data-mode=dark]{--bg:#101a13;--card:#1a281e;--ink:#e8f1e6;--leaf:#8fcf8f;color-scheme:dark}
+#mode{border:0;background:none;font-size:1.2rem;margin-left:10px;cursor:pointer}
+#code{font:inherit;padding:6px;width:150px;margin:6px 0}
 </style></head><body>
 <div id="offer"></div>
-<nav><div><a class="logo" href="#">🌿 Pratiksha Herbals</a><a href="#shop">Shop</a></div></nav>
+<nav><div><a class="logo" href="#">🌿 Pratiksha Herbals</a><span><a href="#shop">Shop</a><a href="#skin">Skin</a><a href="#about">About</a><a href="#faq">FAQ</a><button id="mode" aria-label="Light or dark">🌓</button></span></div></nav>
 <section class="hero">
 <i class="leaf" style="top:12%;left:10%"></i><i class="leaf" style="top:22%;right:12%;animation-delay:-3s"></i><i class="leaf" style="bottom:15%;left:20%;animation-delay:-5s"></i>
 <h1>Pratiksha Herbals</h1><p>Herbal care for your home, ordered on WhatsApp.</p><a href="#shop">See products</a>
 </section>
-<main id="shop"><h2>Our products</h2><div id="cats"></div><div class="grid" id="list">Loading products…</div><div class="perks"><div>🛒<br>Easy cart</div><div>💬<br>WhatsApp order</div><div>🌿<br>Herbal range</div></div>
+<main id="shop"><h2>Our products</h2><section id="combos" hidden><h2>Combo offers</h2><div class="grid"></div></section>
+<div class="tools"><input id="find" type="search" placeholder="Search products"><select id="sort"><option value="">Featured</option><option value="1">Price: low to high</option><option value="-1">Price: high to low</option></select></div><div id="cats"></div><div class="grid" id="list">Loading products…</div><div class="perks"><div>🛒<br>Easy cart</div><div>💬<br>WhatsApp order</div><div>🌿<br>Herbal range</div></div>
+<section class="info"><h2>How to order</h2><div class="perks"><div>1<br>Add to cart</div><div>2<br>Send on WhatsApp</div><div>3<br>We confirm</div></div></section>
+<section class="info" id="skin"><h2>Check your skin type</h2>
+<p>A few hours after washing, how does your face feel?</p>
+<div id="quiz"><button class="buy" data-t="oily">Shiny all over</button> <button class="buy" data-t="dry">Tight or flaky</button> <button class="buy" data-t="combination">Oily only on forehead and nose</button> <button class="buy" data-t="normal">Comfortable</button></div>
+<p id="result"></p><div class="grid" id="suggest"></div>
+<p><small>This is a simple guide, not a medical test. Patch test new products, and see a dermatologist for skin problems.</small></p></section>
+<section class="info" id="reviews"><h2>Customer reviews</h2><div class="grid" id="rlist"></div><p style="text-align:center"><a class="buy" id="write">Write a review</a></p></section>
+<section class="info" id="about"><h2>About us</h2><p>Pratiksha Herbals is an online herbal store. Browse our products and order directly with us on WhatsApp.</p></section>
+<section class="info" id="faq"><h2>Questions</h2>
+<details><summary>How do I order?</summary><p>Add products to the cart, then tap the WhatsApp order button.</p></details>
+<details><summary>How do I pay?</summary><p>We share payment details when we confirm your order.</p></details>
+<details><summary>Delivery charges and time?</summary><p>We tell you both on WhatsApp before you pay.</p></details></section>
 </main>
+<dialog id="view"></dialog>
+<a id="wa" hidden>💬 Chat</a>
 <footer><b>Pratiksha Herbals</b><br>pratikshaherbals.in</footer>
 <aside id="cart" hidden></aside>
 <script>
 const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e};
 const io=new IntersectionObserver(a=>a.forEach(x=>x.isIntersecting&&x.target.classList.add("show")));
-let store,qty={};
+let store,qty={},coupon="";
+mode.onclick=()=>{const r=document.documentElement,dark=r.dataset.mode?r.dataset.mode=="dark":matchMedia("(prefers-color-scheme:dark)").matches;r.dataset.mode=dark?"light":"dark"};
 try{qty=JSON.parse(localStorage.getItem("cart"))||{}}catch(e){}
 const button=(text,fn,cls)=>{const x=el("button",text,cls);x.onclick=fn;return x};
 function change(name,n){
@@ -69,30 +98,64 @@ function change(name,n){
 }
 function drawCart(){
   const items=store.products.filter(p=>qty[p.name]);
-  cart.hidden=!items.length;cart.textContent="";
+  cart.hidden=!items.length;wa.style.display=items.length?"none":"";cart.textContent="";
   let total=0;const lines=[];
   items.forEach(p=>{
     const n=qty[p.name],row=el("div",p.name+" × "+n+" = ₹"+n*p.price);
     total+=n*p.price;lines.push(p.name+" x "+n+" = Rs "+n*p.price);
     row.append(button("−",()=>change(p.name,-1)),button("+",()=>change(p.name,1)));cart.append(row);
   });
+  const c=store.coupon||{},box=el("input");box.id="code";box.placeholder="Coupon code";box.value=coupon;
+  const ok=c.code&&c.percent>0&&c.percent<100&&coupon.toUpperCase()==c.code.toUpperCase();
+  const off=ok?Math.round(total*c.percent/100):0;total-=off;
+  cart.append(box,button("✓",()=>{coupon=box.value.trim();drawCart()}));
+  if(coupon)cart.append(el("div",ok?"Coupon applied: −₹"+off:"Invalid coupon"));
+  if(ok)lines.push("Coupon "+c.code+": -Rs "+off);
   const a=el("a","Order ₹"+total+" on WhatsApp","buy");
   a.href="https://wa.me/"+store.phone+"?text="+encodeURIComponent("My order:\n"+lines.join("\n")+"\nTotal: Rs "+total+"\nName:\nAddress:");
   cart.append(a);
+}
+let current="All";
+const isCombo=p=>/^combos?$/i.test((p.category||"").trim());
+function details(p){
+  view.textContent="";
+  if(p.image){const i=el("img");i.src=p.image;i.alt=p.name;view.append(i)}
+  view.append(el("h2",p.name),el("p",p.detail),el("h3","₹"+p.price),button("Add to cart",()=>{change(p.name,1);view.close()},"buy"),button("Close",()=>view.close(),"buy"));
+  view.showModal();
 }
 function drawList(cat){
   list.textContent="";cats.textContent="";
   const names=[...new Set(store.products.map(p=>p.category).filter(Boolean))];
   if(names.length)["All",...names].forEach(c=>cats.append(button(c,()=>drawList(c),c==cat?"on":"")));
-  store.products.filter(p=>cat=="All"||p.category==cat).forEach(p=>{
+  current=cat;
+  const q=find.value.toLowerCase(),shown=store.products.filter(p=>(cat=="All"||p.category==cat)&&(p.name+" "+p.detail).toLowerCase().includes(q));
+  if(sort.value)shown.sort((a,b)=>sort.value*(a.price-b.price));
+  if(!shown.length)list.textContent="No products found.";
+  combos.lastElementChild.textContent="";combos.hidden=!(cat=="All"&&shown.some(isCombo));
+  shown.forEach(p=>{
     const card=el("article"),price=el("h3","₹"+p.price+" ");
     if(p.image){const i=el("img");i.src=p.image;i.alt=p.name;card.append(i)}
     if(p.mrp>p.price)price.append(el("s","₹"+p.mrp)," "+Math.round(100-p.price*100/p.mrp)+"% off");
     card.append(el("h3",p.name),el("p",p.detail),price,button("Add to cart",()=>change(p.name,1),"buy"));
-    list.append(card);io.observe(card);
+    card.querySelectorAll("img,h3:first-of-type").forEach(x=>x.onclick=()=>details(p));
+    (cat=="All"&&isCombo(p)?combos.lastElementChild:list).append(card);io.observe(card);
   });
 }
 fetch("products.json",{cache:"no-store"}).then(r=>r.json()).then(d=>{
-  store=d;offer.textContent=d.offer||"";drawList("All");drawCart();
+  store=d;document.documentElement.dataset.theme=d.theme||"";offer.textContent=d.offer||"";drawList("All");drawCart();
+  find.oninput=sort.onchange=()=>drawList(current);
+  wa.href="https://wa.me/"+d.phone;wa.hidden=false;
+  quiz.querySelectorAll("button").forEach(b=>b.onclick=()=>{
+    const t=b.dataset.t,found=d.products.filter(p=>(p.skin||"").toLowerCase().split(/[, ]+/).some(x=>x==t||x=="all"));
+    result.textContent="Your skin seems "+t+(found.length?". You could try:":". Message us to ask which product suits you.");
+    suggest.textContent="";
+    found.forEach(p=>{const c=el("article");c.classList.add("show");c.append(el("h3",p.name),el("h3","₹"+p.price),button("Add to cart",()=>change(p.name,1),"buy"));suggest.append(c)});
+  });
+  (d.reviews||[]).forEach(line=>{
+    const [name,stars,...text]=line.split("|"),n=Math.min(5,Math.max(1,parseInt(stars)||5)),c=el("article");
+    c.classList.add("show");c.append(el("h3","★".repeat(n)+"☆".repeat(5-n)),el("p",text.join("|").trim()),el("h3",name.trim()));rlist.append(c);
+  });
+  if(!(d.reviews||[]).length)rlist.textContent="Be the first to share your experience.";
+  write.href="https://wa.me/"+d.phone+"?text="+encodeURIComponent("My review\nName:\nStars (1-5):\nComment:");
 }).catch(()=>list.textContent="Products could not load. Please refresh.");
 </script></body></html>
